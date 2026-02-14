@@ -1,0 +1,19 @@
+import express from "express";
+
+import {
+  postcomment,
+  getcomment,
+  deletecomment,
+  editcomment,
+} from "../Controllers/Comment.js";
+
+import auth from "../Middleware/auth.js";
+
+const router = express.Router();
+
+router.post("/post", auth, postcomment);
+router.get("/get", getcomment);
+router.delete("/delete/:id", auth, deletecomment);
+router.patch("/edit/:id", editcomment);
+
+export default router;
